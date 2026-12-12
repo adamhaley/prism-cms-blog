@@ -1,0 +1,50 @@
+<?php
+
+return [
+    'fields' => [
+        'title' => 'Title',
+        'slug' => 'URL slug',
+        'excerpt' => 'Summary',
+        'excerpt_help' => 'One or two sentences for the list of posts, search results and link previews.',
+        'body' => 'Text',
+        'cover_image' => 'Cover image',
+        'cover_image_alt' => 'Cover image description',
+        'cover_image_alt_help' => 'What the image shows, for people who can’t see it.',
+        'meta_title' => 'Search title',
+        'meta_description' => 'Search description',
+        'meta_description_help' => 'Leave empty to use the summary.',
+        'published_at' => 'Publish on',
+        'published_at_help' => 'Leave empty to keep the post as a draft. A future date publishes it then.',
+    ],
+    'admin' => [
+        'navigation' => 'Posts',
+        'model' => 'post',
+        'models' => 'posts',
+        'content' => 'Post',
+        'publishing' => 'Publishing',
+        'search' => 'Search and sharing',
+        'status' => 'Status',
+        'draft' => 'Draft',
+        'scheduled' => 'Scheduled',
+        'published' => 'Published',
+        'view' => 'View',
+    ],
+    'equation' => [
+        'label' => 'Equation',
+        'latex' => 'LaTeX',
+        'latex_help' => 'Type the equation without $ signs. It shows on its own line, centred.',
+        'preview' => 'Preview',
+        'empty' => 'The preview appears as you type.',
+        'cheat_sheet' => 'LaTeX cheat sheet',
+    ],
+    'index' => [
+        'empty' => 'No posts yet.',
+        'read' => 'Read',
+        'newer' => 'Newer posts',
+        'older' => 'Older posts',
+    ],
+    'post' => [
+        'back' => 'All posts',
+        'draft' => 'Draft: only signed-in editors see this post.',
+    ],
+];
