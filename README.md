@@ -1,5 +1,8 @@
 # Prism CMS blog
 
+[![Packagist](https://img.shields.io/packagist/v/adamhaley/prism-cms-blog)](https://packagist.org/packages/adamhaley/prism-cms-blog)
+[![Tests](https://github.com/adamhaley/prism-cms-blog/actions/workflows/tests.yml/badge.svg)](https://github.com/adamhaley/prism-cms-blog/actions/workflows/tests.yml)
+
 Posts for Prism CMS sites: a Word-style rich text editor in the admin, equations typed as LaTeX
 and rendered with [KaTeX](https://katex.org), an index, article pages and an RSS feed. Requires
 [`adamhaley/prism-cms-core`](https://github.com/adamhaley/prism-cms-core).
