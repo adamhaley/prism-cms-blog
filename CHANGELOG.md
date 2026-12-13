@@ -1,3 +1,10 @@
+# [0.3.0](https://github.com/adamhaley/prism-cms-blog/compare/v0.2.0...v0.3.0) (2026-12-13)
+
+
+### Features
+
+* list published posts in the site's sitemap ([f7d2b7c](https://github.com/adamhaley/prism-cms-blog/commit/f7d2b7cd2895fdd353a2944e2c12ececef614221))
+
 # [0.2.0](https://github.com/adamhaley/prism-cms-blog/compare/v0.1.1...v0.2.0) (2026-12-13)
 
 
