@@ -11,6 +11,7 @@ use PrismCms\Blog\Http\Controllers\FeedController;
 use PrismCms\Blog\Http\Controllers\PostIndexController;
 use PrismCms\Blog\Http\Controllers\ShowPostController;
 use PrismCms\Blog\Models\Post;
+use PrismCms\Blog\PrismBlogServiceProvider;
 use PrismCms\Blog\Tests\TestCase;
 use PrismCms\Models\Page;
 
@@ -18,6 +19,7 @@ use PrismCms\Models\Page;
 #[CoversClass(ShowPostController::class)]
 #[CoversClass(FeedController::class)]
 #[CoversClass(BlogPage::class)]
+#[CoversClass(PrismBlogServiceProvider::class)]
 class BlogRoutesTest extends TestCase
 {
     #[Test]
@@ -93,5 +95,18 @@ class BlogRoutesTest extends TestCase
             ->assertHeader('Content-Type', 'application/rss+xml; charset=UTF-8')
             ->assertSee('<link>'.$post->url().'</link>', escape: false)
             ->assertDontSee('Unfinished');
+    }
+
+    #[Test]
+    public function the_sites_sitemap_lists_published_posts(): void
+    {
+        config(['prism.launch.mode' => 'live']);
+        $post = Post::factory()->create(['slug' => 'lethality-and-f-values']);
+        Post::factory()->draft()->create(['slug' => 'unfinished']);
+
+        $this->get('/sitemap.xml')
+            ->assertOk()
+            ->assertSee('<loc>'.$post->url().'</loc>', escape: false)
+            ->assertDontSee('unfinished');
     }
 }

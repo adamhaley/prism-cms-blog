@@ -30,6 +30,9 @@ index still works, titled by `title` in the config.
 | `/{path}/{slug}` | One post (`prism-blog.show`). Drafts and scheduled posts are visible only to signed-in users. |
 | `/{path}/feed` | RSS 2.0, the latest 20 posts (`prism-blog.feed`). |
 
+Published posts are also listed in the site's `/sitemap.xml`, which Prism core serves once the
+site's launch mode is `live` (core 0.10 or later).
+
 ## Writing posts
 
 A post has a title, a summary, the text, a cover image with its description, search fields and
