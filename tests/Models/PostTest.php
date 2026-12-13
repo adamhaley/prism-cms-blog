@@ -6,6 +6,7 @@ namespace PrismCms\Blog\Tests\Models;
 
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
+use PrismCms\Blog\Database\Factories\PostFactory;
 use PrismCms\Blog\Models\Post;
 use PrismCms\Blog\Tests\TestCase;
 
@@ -48,8 +49,11 @@ class PostTest extends TestCase
     #[Test]
     public function its_summary_falls_back_to_the_start_of_the_text(): void
     {
-        $post = Post::factory()->make(['excerpt' => null]);
+        $post = Post::factory()->make([
+            'excerpt' => null,
+            'body' => PostFactory::doc([PostFactory::paragraph('Heat penetration tests come first.')]),
+        ]);
 
-        $this->assertSame($post->body['content'][0]['content'][0]['text'], $post->summary());
+        $this->assertSame('Heat penetration tests come first.', $post->summary());
     }
 }
