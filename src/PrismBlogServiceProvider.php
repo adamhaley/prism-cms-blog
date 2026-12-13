@@ -7,6 +7,8 @@ namespace PrismCms\Blog;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use PrismCms\Blog\Console\InstallCommand;
+use PrismCms\Blog\Models\Post;
+use PrismCms\Launch\Sitemap;
 
 class PrismBlogServiceProvider extends ServiceProvider
 {
@@ -39,6 +41,10 @@ class PrismBlogServiceProvider extends ServiceProvider
 
         if (config('prism-blog.routes')) {
             $this->loadRoutesFrom(__DIR__.'/../routes/web.php');
+
+            // Published posts in the site's /sitemap.xml, beside its pages.
+            $this->app->make(Sitemap::class)->register(fn () => Post::query()->published()->latestFirst()->get()
+                ->map(fn (Post $post): array => ['url' => $post->url(), 'lastmod' => $post->updated_at]));
         }
     }
 }
