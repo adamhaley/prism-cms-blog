@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PrismCms\Blog\Tests\Filament;
 
+use Filament\Actions\Testing\TestAction;
 use Livewire\Livewire;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
@@ -41,6 +42,18 @@ class PostResourceTest extends TestCase
             ->assertHasNoFormErrors();
 
         $this->assertNull(Post::query()->where('slug', 'validating-a-retort')->sole()->published_at);
+    }
+
+    #[Test]
+    public function the_delete_button_with_the_form_buttons_deletes_the_post(): void
+    {
+        $post = Post::factory()->create();
+
+        Livewire::test(EditPost::class, ['record' => $post->getRouteKey()])
+            ->assertActionDoesNotExist('delete')
+            ->callAction(TestAction::make('delete')->schemaComponent('form-actions', schema: 'content'));
+
+        $this->assertModelMissing($post);
     }
 
     #[Test]
