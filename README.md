@@ -31,7 +31,9 @@ index still works, titled by `title` in the config.
 | `/{path}/feed` | RSS 2.0, the latest 20 posts (`prism-blog.feed`). |
 
 Published posts are also listed in the site's `/sitemap.xml`, which Prism core serves once the
-site's launch mode is `live` (core 0.10 or later).
+site's launch mode is `live` (core 0.10 or later). They also go into the site's content
+snapshot (`php artisan prism:content-export`, core 0.11 or later), with the files they use;
+drafts and scheduled posts stay out.
 
 ## Writing posts
 
