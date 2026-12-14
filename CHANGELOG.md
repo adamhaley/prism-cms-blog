@@ -1,3 +1,10 @@
+# [0.4.0](https://github.com/adamhaley/prism-cms-blog/compare/v0.3.0...v0.4.0) (2026-12-14)
+
+
+### Features
+
+* published posts go into the site's content snapshot ([983252a](https://github.com/adamhaley/prism-cms-blog/commit/983252a02a8e89b78f264ba5d97bd34c2f0aed4f))
+
 # [0.3.0](https://github.com/adamhaley/prism-cms-blog/compare/v0.2.0...v0.3.0) (2026-12-13)
 
 
