@@ -3,8 +3,9 @@
 The site's posts come from `adamhaley/prism-cms-blog`.
 
 - **Routes:** the index at `/{prism-blog.path}`, posts at `/{path}/{slug}`, RSS at `/{path}/feed`.
-  The published page at that path gives the index its nav entry, title and intro; content is
-  CMS data, so seed it, don't hard-code it.
+  The published page at that path gives the index its nav entry, title and intro, drawn by the
+  site's own hero partial (`pages.partials.hero`); content is CMS data, so seed it, don't
+  hard-code it, and style the index's title through the hero, not the blog.
 - **Posts:** `PrismCms\Blog\Models\Post` (table `blog_posts`). No `published_at` is a draft; a
   future one is scheduled. Query visible posts with `Post::query()->published()->latestFirst()`.
   The body is the rich editor's JSON: render it with `$post->bodyHtml()`, never by hand.

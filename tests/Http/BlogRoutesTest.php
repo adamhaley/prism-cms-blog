@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace PrismCms\Blog\Tests\Http;
 
+use Illuminate\Support\Facades\View;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\Test;
 use PrismCms\Blog\BlogPage;
@@ -37,6 +38,18 @@ class BlogRoutesTest extends TestCase
         Page::factory()->create(['title' => 'Insights', 'slug' => 'insights', 'template' => 'standard', 'hero_heading' => 'Notes from the plant floor']);
 
         $this->get('/insights')->assertSee('Notes from the plant floor');
+    }
+
+    #[Test]
+    public function the_index_draws_its_page_with_the_sites_hero(): void
+    {
+        $views = sys_get_temp_dir().'/prism-blog-hero-'.bin2hex(random_bytes(4));
+        mkdir($views.'/pages/partials', recursive: true);
+        file_put_contents($views.'/pages/partials/hero.blade.php', '<section class="site-hero">{{ $page->hero_heading }}</section>');
+        View::addLocation($views);
+        Page::factory()->create(['title' => 'Insights', 'slug' => 'insights', 'template' => 'standard', 'hero_heading' => 'Notes from the plant floor']);
+
+        $this->get('/insights')->assertSee('<section class="site-hero">Notes from the plant floor</section>', escape: false);
     }
 
     #[Test]
