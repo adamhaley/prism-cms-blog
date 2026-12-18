@@ -1,3 +1,10 @@
+# [0.5.0](https://github.com/adamhaley/prism-cms-blog/compare/v0.4.0...v0.5.0) (2026-12-18)
+
+
+### Features
+
+* draw the blog index with the site's own hero ([9ddaad8](https://github.com/adamhaley/prism-cms-blog/commit/9ddaad81431048cc9e893e257be28e48a0eef98a))
+
 # [0.4.0](https://github.com/adamhaley/prism-cms-blog/compare/v0.3.0...v0.4.0) (2026-12-14)
 
 
