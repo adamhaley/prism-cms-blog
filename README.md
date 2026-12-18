@@ -21,8 +21,11 @@ migrates the `blog_posts` table. It's safe to run again; `--force` rewrites the 
 
 Then add a published page at the blog's path (`blog` by default) and show it in the nav. The
 blog's routes answer at that path, and the page gives the index its title (`hero_heading`, or
-the page title), intro (`hero_subheading`), navigation entry and SEO fields. Without a page the
-index still works, titled by `title` in the config.
+the page title), intro (`hero_subheading`), navigation entry and SEO fields. The index draws
+that page with the site's own hero, `pages.partials.hero` (published by `prism:install`), so it
+matches the site's other pages and its hero is edited like theirs; a site without that partial
+gets the blog's plain `blog-header`. Without a page the index still works, titled by `title` in
+the config.
 
 | URL | |
 |---|---|

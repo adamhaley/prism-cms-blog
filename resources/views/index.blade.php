@@ -1,13 +1,21 @@
-{{-- The blog index. Publish (`vendor:publish --tag=prism-blog-views`) to change the markup. --}}
+{{-- The blog index. Publish (`vendor:publish --tag=prism-blog-views`) to change the markup.
+     Its page's title and intro are drawn by the site's own hero (pages.partials.hero, which
+     prism:install publishes), so the index matches the site's other pages; a site without one
+     gets the blog's plain header. --}}
 <x-dynamic-component :component="config('prism-blog.layout')" :page="$page">
     <x-prism-blog::styles />
+    @if (view()->exists('pages.partials.hero'))
+        @include('pages.partials.hero', ['page' => $page])
+    @endif
     <section class="blog blog-index">
-        <header class="blog-header">
-            <h1>{{ $page->hero_heading ?: $page->title }}</h1>
-            @if ($page->hero_subheading)
-                <p class="blog-lede">{{ $page->hero_subheading }}</p>
-            @endif
-        </header>
+        @unless (view()->exists('pages.partials.hero'))
+            <header class="blog-header">
+                <h1>{{ $page->hero_heading ?: $page->title }}</h1>
+                @if ($page->hero_subheading)
+                    <p class="blog-lede">{{ $page->hero_subheading }}</p>
+                @endif
+            </header>
+        @endunless
 
         @if ($posts->isEmpty())
             <p class="blog-empty">{{ __('prism-blog::blog.index.empty') }}</p>
